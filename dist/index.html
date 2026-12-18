@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vela • Financial calculator</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="finance.js"></script><script defer src="methods.js"></script><script defer src="advanced.js"></script><script defer src="study.js"></script><script defer src="tools.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="workspace.css">
+<script defer src="workspace.js"></script><script defer src="report.js"></script></head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><button class="square" id="menu" aria-label="Calculator menu" aria-controls="rail"><svg aria-hidden="true"><use href="icons.svg#iPanelLeft"/></svg></button><div class="logo"><img src="logo.svg" alt="" width="36" height="34">Vela</div></div>
+<div class="tools">
+<button id="saved" aria-label="Saved scenarios"><svg><use href="icons.svg#iBookmark"/></svg><span>Saved</span><b id="count" hidden></b></button>
+<span class="sep"></span>
+<label class="currency"><span id="symbol">R</span><span id="code">ZAR</span><svg><use href="icons.svg#iChevronDown"/></svg>
+<select id="currency" aria-label="Currency (format only)"><option value="ZAR">ZAR · South African rand</option><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="INR">INR · Indian rupee</option><option value="NGN">NGN · Nigerian naira</option><option value="KES">KES · Kenyan shilling</option></select></label>
+<button class="square" id="theme" aria-label="Switch to light theme" title="Switch to light theme"><svg><use href="icons.svg#iSun"/></svg></button>
+</div>
+</div></header>
+<div id="shade" hidden></div><aside id="rail"><div class="mobileHead between"><h2>Calculators</h2><button class="square" id="hideRail" aria-label="Close menu"><svg aria-hidden="true"><use href="icons.svg#iX"/></svg></button></div><nav aria-label="Calculator type"><div class="group">Planning</div><button data-mode="investment" aria-label="Investment" title="Investment"><svg aria-hidden="true"><use href="icons.svg#iTrendingUp"/></svg><span>Investment</span></button><button data-mode="loan" aria-label="Loan" title="Loan"><svg aria-hidden="true"><use href="icons.svg#iLandmark"/></svg><span>Loan</span></button><button data-mode="goal" aria-label="Savings goal" title="Savings goal"><svg aria-hidden="true"><use href="icons.svg#iTarget"/></svg><span>Savings goal</span></button><div class="group">Time value of money</div><button data-mode="pv" aria-label="Present value" title="Present value"><svg aria-hidden="true"><use href="icons.svg#iWallet"/></svg><span>Present value</span></button><button data-mode="fv" aria-label="Future value" title="Future value"><svg aria-hidden="true"><use href="icons.svg#iCalendarClock"/></svg><span>Future value</span></button><button data-mode="interest" aria-label="Interest" title="Interest"><svg aria-hidden="true"><use href="icons.svg#iPercent"/></svg><span>Interest</span></button><button data-mode="rates" aria-label="Rate conversion" title="Rate conversion"><svg aria-hidden="true"><use href="icons.svg#iBadgePercent"/></svg><span>Rate conversion</span></button><button data-mode="annuity" aria-label="Annuity" title="Annuity"><svg aria-hidden="true"><use href="icons.svg#iRepeat2"/></svg><span>Annuity</span></button><button data-mode="perpetuity" aria-label="Perpetuity" title="Perpetuity"><svg aria-hidden="true"><use href="icons.svg#iInfinity"/></svg><span>Perpetuity</span></button><div class="group">Project appraisal</div><button data-mode="npv" aria-label="Net present value" title="Net present value"><svg aria-hidden="true"><use href="icons.svg#iChartColumn"/></svg><span>Net present value</span></button><button data-mode="irr" aria-label="IRR" title="IRR"><svg aria-hidden="true"><use href="icons.svg#iChartLine"/></svg><span>IRR</span></button><button data-mode="payback" aria-label="Payback period" title="Payback period"><svg aria-hidden="true"><use href="icons.svg#iHourglass"/></svg><span>Payback period</span></button><button data-mode="bond" aria-label="Bond valuation" title="Bond valuation"><svg aria-hidden="true"><use href="icons.svg#iBanknote"/></svg><span>Bond valuation</span></button><div class="group">Accounting</div><button data-mode="dep" aria-label="Depreciation" title="Depreciation"><svg aria-hidden="true"><use href="icons.svg#iTrendingDown"/></svg><span>Depreciation</span></button><button data-mode="breakeven" aria-label="Break-even" title="Break-even"><svg aria-hidden="true"><use href="icons.svg#iScale"/></svg><span>Break-even</span></button></nav></aside><div id="page"><main class="wrap">
+<div class="heading"><div><div id="context">Financial calculator</div><h1>Investment</h1></div>
+<div class="actions"><button id="student" aria-pressed="false"><svg aria-hidden="true"><use href="icons.svg#iGraduationCap"/></svg>Student mode<span class="switch"></span></button><button id="pdf"><svg aria-hidden="true"><use href="icons.svg#iFileDown"/></svg>Export PDF</button></div></div>
+<div class="workspace">
+<section id="inputs" class="card">
+<div class="between"><h2 id="details">Investment details</h2><button id="reset" class="quiet"><svg><use href="icons.svg#iRotateCcw"/></svg>Reset</button></div>
+<div id="fields"></div><div id="warning" role="alert" hidden></div>
+<button class="primary" id="save"><svg><use href="icons.svg#iBookmark"/></svg>Save scenario</button>
+</section>
+<section id="results" class="card">
+<div class="hero">
+<svg class="wave" aria-hidden="true" viewBox="0 0 700 240" preserveAspectRatio="none"><defs>
+<linearGradient id="lime-wave"><stop stop-color="#a1c115" stop-opacity="0"/><stop offset=".43" stop-color="#b7d62b" stop-opacity=".3"/><stop offset=".74" stop-color="#dbf955" stop-opacity=".94"/><stop offset="1" stop-color="#c0df26" stop-opacity=".65"/></linearGradient>
+</defs><g id="ribbons" fill="none" stroke="url(#lime-wave)"></g></svg>
+<div class="mainlabel"><span id="outputLabel">Projected value</span><button class="info" aria-label="How this is calculated" title="How this is calculated"><svg><use href="icons.svg#iInfo"/></svg></button></div>
+<div id="output" aria-live="polite"></div>
+<div class="totals"><div><div id="lab1"></div><strong id="val1"></strong></div><div><div id="lab2"></div><strong id="val2"></strong></div></div>
+</div>
+<div id="study" hidden>
+<div class="studyTop between"><div class="studyTabs"><button id="steps" aria-pressed="true">Worked steps</button><button id="practice" aria-pressed="false">Practice</button></div>
+<label class="precision"><span>Decimals</span><select aria-label="Decimal places" id="precision"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><svg aria-hidden="true"><use href="icons.svg#iChevronDown"/></svg></label></div>
+<div id="studyBody"></div></div>
+<div class="plot">
+<div class="between"><h2 id="chartTitle">Growth over time</h2>
+<div class="view" role="group" aria-label="Display"><button aria-label="Chart" title="Chart" aria-pressed="true" id="graph"><svg><use href="icons.svg#iChartSpline"/></svg></button><button id="table" aria-label="Table" title="Table" aria-pressed="false"><svg><use href="icons.svg#iTable2"/></svg></button></div>
+</div>
+<div class="legend"><span id="series1"></span><span id="series2"></span></div>
+<p id="hint" hidden></p><div id="chart" role="group" tabindex="0" aria-label="Balance chart. Use arrow keys to explore the timeline.">
+<svg id="canvas" aria-hidden="true"></svg><div id="tooltip" hidden></div>
+</div>
+<div id="schedule" hidden tabindex="0"></div>
+</div></section></div>
+<footer class="calculator-footer"><button class="quiet info"><svg><use href="icons.svg#iInfo"/></svg>How it's calculated</button><button class="quiet" id="download"><svg><use href="icons.svg#iDownload"/></svg>Export CSV</button><p class="studio-credit">developed by <strong>mlandowebstudio</strong></p></footer>
+</main></div>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="between"><h2 id="modalTitle"></h2><button id="close" class="square" aria-label="Close"><svg><use href="icons.svg#iX"/></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
