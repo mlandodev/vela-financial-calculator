@@ -36,6 +36,17 @@ assert.ok(run('irr', { cost: 100, flows: [0, -10] }).error);
 near(run('payback', { cost: 100, flows: [40, 80] }).answer, 1.75);
 near(run('payback', { cost: 100, flows: [0, 100] }).answer, 2);
 near(run('payback', { cost: 100, flows: [55, 121], kind: 'discounted', rate: 10 }).answer, 1.5);
+// R110 million discounted at 10% exactly covers R100 million at the end of year one.
+const largeProject = { cost: 100_000_000, kind: 'discounted', rate: 10 };
+const recovered = run('payback', { ...largeProject, flows: [110_000_000] });
+assert.equal(recovered.unrecovered, false);
+assert.equal(recovered.answer, 1);
+assert.equal(recovered.sheet[1][3], 0);
+assert.ok(run('payback', { ...largeProject, flows: [109_999_999.99] }).unrecovered);
+// A small but real discount must not turn a shortfall into a recovery.
+assert.ok(
+  run('payback', { cost: 0.01, kind: 'discounted', rate: 0.000001, flows: [0.01] }).unrecovered,
+);
 assert.ok(run('payback', { cost: 100, flows: [-10, 50] }).unrecovered);
 near(run('payback', { cost: 0, flows: [10] }).answer, 0);
 near(run('perpetuity', { payment: 100, rate: 5, growth: 0 }).answer, 2000);
