@@ -16,7 +16,10 @@ function npvCalc(d){
   d.flows.forEach((amount,i)=>{
     const value=amount===0?0:amount/(1+d.rate/100)**(i+1);
     discounted+=value;nominal+=amount;net=discounted-d.cost;
-    if(Math.abs(net)<1e-8)net=0;
+    // Discounting and summing introduce roundoff that scales with the amounts and period count.
+    // Payback uses the sign of this balance, so avoid a fixed currency cutoff.
+    const tolerance=Number.EPSILON*(i+2)*Math.max(d.cost,Math.abs(discounted));
+    if(Math.abs(net)<tolerance)net=0;
     rows.push([i+1,net,nominal]);sheet.push([i+1,amount,value,net]);
   });
   return {...annualLabels,rows,sheet,answer:net,metrics:[d.cost,discounted],labels:['Initial outlay','PV of future flows'],legend:['Discounted','Undiscounted'],heads:['Year','Net cash flow','Present value','Running NPV'],
