@@ -59,7 +59,8 @@ function growthCalc(mode,d){
   const period=byYear?'Year':({1:'Year',2:'Half-year',4:'Quarter',12:'Month',52:'Week',365:'Day'})[freq];
   const short=byYear?'Yr':({1:'Yr',2:'H',4:'Q',12:'Mo',52:'Wk',365:'Day'})[freq];
   const earned=balance-paid;
-  const formula=rateMode?(simple?'r = (FV ÷ P − 1) ÷ t':'r = m × [(FV ÷ P)^(1 ÷ n) − 1]'):simple?'I = P × r × t':fv&&pay?'FV = P(1 + i)ⁿ + PMT × [(1 + i)ⁿ − 1] ÷ i'+(start?' × (1 + i)':''):fv?'FV = P × (1 + i)ⁿ':'I = P × [(1 + i)ⁿ − 1]';
+  const formula=fv&&pay&&i===0?'FV = P + PMT × n':
+    rateMode?(simple?'r = (FV ÷ P − 1) ÷ t':'r = m × [(FV ÷ P)^(1 ÷ n) − 1]'):simple?'I = P × r × t':fv&&pay?'FV = P(1 + i)ⁿ + PMT × [(1 + i)ⁿ − 1] ÷ i'+(start?' × (1 + i)':''):fv?'FV = P × (1 + i)ⁿ':'I = P × [(1 + i)ⁿ − 1]';
   return {rows,sheet,unit:period,short,answer:rateMode?annual*100:fv?balance:earned,percent:rateMode,answerLabel:rateMode?'Annual interest rate':extraModes[mode].answer,
     metrics:fv?[paid,earned]:[rateMode?earned:d.principal,balance],
     labels:fv?['Total contributions','Interest earned']:[rateMode?'Interest earned':'Principal','Final balance'],
