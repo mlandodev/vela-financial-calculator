@@ -65,7 +65,13 @@ function extraFields(){
       const row=el('div','flow',list);
       field(k,'Year '+(k+1),{obj:d.flows,parent:row,min:-1e9});
       const del=el('button','quiet',row);del.innerHTML=icon('X');del.setAttribute('aria-label','Remove year '+(k+1));del.disabled=d.flows.length===1;
-      del.onclick=()=>{d.flows.splice(k,1);render()};
+      del.onclick=()=>{
+        d.flows.splice(k,1);
+        render();
+        // The removed button is gone. Focus the next amount, or the previous one at the end.
+        const index=Math.min(k,d.flows.length-1);
+        $('#entries').querySelectorAll('input')[index].focus();
+      };
     });
     el('p','help',root,'Use a minus sign for future expenses. Include any resale value in the last year.');
   }else if(Object.hasOwn(newModes,mode)){advancedFields(mode,d,field,choice)}else if(mode==='dep'){
