@@ -343,8 +343,10 @@ function financialCalc(key, d) {
     heads: ['Payment', 'Amount', 'PV of payment', 'Cumulative PV', 'FV at period end'],
     legend: [pv ? 'Cumulative PV' : 'Future value', 'Payments'],
     formula:
-      (pv ? 'PV = PMT × [1 − (1 + i)^(−n)] ÷ i' : 'FV = PMT × [(1 + i)^n − 1] ÷ i') +
-      (due ? ' × (1 + i)' : ''),
+      i === 0
+        ? (pv ? 'PV' : 'FV') + ' = PMT × n'
+        : (pv ? 'PV = PMT × [1 − (1 + i)^(−n)] ÷ i' : 'FV = PMT × [(1 + i)^n − 1] ÷ i') +
+          (due ? ' × (1 + i)' : ''),
     explanation:
       'Payments are constant. The annual rate is divided by the number of payments per year. Beginning-of-period payments receive one extra period of growth. At zero interest, multiply each payment by the number of payments.',
     hint: due

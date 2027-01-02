@@ -26,6 +26,20 @@ function run(key, changes = {}) {
   }
   return z;
 }
+// At zero interest the displayed formulas must work without dividing by the rate.
+for (const timing of ['start', 'end']) {
+  const terms = { payment: 100, rate: 0, frequency: 12, years: 2, timing };
+  const savings = { ...terms, principal: 500 };
+  const fv = extraCalc('fv', savings);
+  near(fv.answer, 2900);
+  assert.equal(working('fv', savings, fv).formula, 'FV = P + PMT × n');
+  for (const target of ['pv', 'fv']) {
+    const data = { ...terms, target };
+    const annuity = run('annuity', data);
+    near(annuity.answer, 2400);
+    assert.equal(working('annuity', data, annuity).formula, target.toUpperCase() + ' = PMT × n');
+  }
+}
 near(run('irr', { cost: 100, flows: [110] }).answer, 10);
 near(run('irr', { cost: 100, flows: [80] }).answer, -20);
 near(run('irr', { cost: 100, flows: [0, 121] }).answer, 10);
